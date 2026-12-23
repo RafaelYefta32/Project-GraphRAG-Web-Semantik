@@ -1,0 +1,98 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "frontend/index.html"
+        ],
+        "createdAt": "2026-12-12T03:31:04.485Z",
+        "reason": "Detector cannot resolve /static/style.css (FastAPI mount); rendered scale is body 18px, h2 22.5px, h1 31.5px, KPI 54px."
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-12T03:32:21.567Z",
+        "reason": "Spent decision-round sketch, never shipped; rendered as a skeleton thumbnail on the decision page only."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-12-12T03:32:21.714Z",
+        "reason": "Spent decision-round sketch, never shipped; rendered as a skeleton thumbnail on the decision page only."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-transit.html"
+        ],
+        "createdAt": "2026-12-12T03:32:21.854Z",
+        "reason": "Spent decision-round sketch, never shipped; rendered as a skeleton thumbnail on the decision page only."
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-12-12T03:32:21.994Z",
+        "reason": "Spent decision-round sketch, never shipped; rendered as a skeleton thumbnail on the decision page only. Canon card deliberately shows the category default (Inter)."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-12T03:40:45.923Z",
+        "reason": "Spent decision-round sketch showing alternative worlds; never shipped, predates DESIGN.md."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-12-12T03:40:46.052Z",
+        "reason": "Spent decision-round sketch showing alternative worlds; never shipped, predates DESIGN.md."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-transit.html"
+        ],
+        "createdAt": "2026-12-12T03:40:46.202Z",
+        "reason": "Spent decision-round sketch showing alternative worlds; never shipped, predates DESIGN.md."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-density.html"
+        ],
+        "createdAt": "2026-12-12T03:40:46.343Z",
+        "reason": "Spent decision-round sketch showing alternative worlds; never shipped, predates DESIGN.md."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-12-12T03:40:46.486Z",
+        "reason": "Spent decision-round sketch showing alternative worlds; never shipped, predates DESIGN.md."
+      }
+    ]
+  }
+}

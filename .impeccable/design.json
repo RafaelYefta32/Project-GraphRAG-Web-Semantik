@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T11:00:00Z",
+  "title": "Design System: GraphRAG Konservasi Satwa Terancam Punah",
+  "extensions": {
+    "colorMeta": {
+      "stamp-cobalt": { "role": "primary", "displayName": "Stamp Cobalt", "canonical": "#2346b8", "tonalRamp": ["#0f1f52", "#172f7a", "#2346b8", "#4566cc", "#7690dc", "#a6b7ea", "#d0daf5", "#e9edf9"] },
+      "stamp-wash": { "role": "primary", "displayName": "Stamp Wash", "canonical": "#e9edf9", "tonalRamp": ["#0f1f52", "#172f7a", "#2346b8", "#4566cc", "#7690dc", "#a6b7ea", "#d0daf5", "#e9edf9"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#16181c", "tonalRamp": ["#16181c", "#2d3239", "#41474f", "#5a6067", "#7a8088", "#9aa0a6", "#c9ccd1", "#e3e5e8"] },
+      "ink-2": { "role": "neutral", "displayName": "Secondary Ink", "canonical": "#41474f", "tonalRamp": ["#16181c", "#2d3239", "#41474f", "#5a6067", "#7a8088", "#9aa0a6", "#c9ccd1", "#e3e5e8"] },
+      "paper": { "role": "neutral", "displayName": "Document Paper", "canonical": "#fbfbf8", "tonalRamp": ["#2b2b27", "#4a4a45", "#6e6e68", "#94948d", "#babab3", "#dcdcd5", "#f1f2ee", "#fbfbf8"] },
+      "sheet": { "role": "neutral", "displayName": "Sheet White", "canonical": "#ffffff", "tonalRamp": ["#16181c", "#41474f", "#6a7078", "#9aa0a6", "#c9ccd1", "#e3e5e8", "#f1f2ee", "#ffffff"] },
+      "wash": { "role": "neutral", "displayName": "Wash", "canonical": "#f1f2ee", "tonalRamp": ["#2b2b27", "#4a4a45", "#6e6e68", "#94948d", "#babab3", "#dcdcd5", "#f1f2ee", "#fbfbf8"] },
+      "rule": { "role": "neutral", "displayName": "Rule Grey", "canonical": "#c9ccd1", "tonalRamp": ["#16181c", "#2d3239", "#41474f", "#6a7078", "#9aa0a6", "#c9ccd1", "#e3e5e8", "#f4f5f6"] },
+      "rule-soft": { "role": "neutral", "displayName": "Soft Rule", "canonical": "#e3e5e8", "tonalRamp": ["#16181c", "#2d3239", "#41474f", "#6a7078", "#9aa0a6", "#c9ccd1", "#e3e5e8", "#f4f5f6"] },
+      "void-grey": { "role": "neutral", "displayName": "Void Grey", "canonical": "#6a7078", "tonalRamp": ["#16181c", "#2d3239", "#41474f", "#6a7078", "#9aa0a6", "#b3b8bf", "#d5d8dc", "#eef0f2"] },
+      "iucn-cr": { "role": "status", "displayName": "Critically Endangered", "canonical": "#b3261e", "tonalRamp": ["#3f0c09", "#6e1712", "#b3261e", "#d0473e", "#e17a73", "#eeaaa5", "#f6d3d0", "#fbecea"] },
+      "iucn-en": { "role": "status", "displayName": "Endangered", "canonical": "#b85a0a", "tonalRamp": ["#3e1e03", "#6d3506", "#b85a0a", "#d67a2a", "#e7a061", "#f1c49a", "#f8e1cb", "#fcf1e7"] },
+      "iucn-vu": { "role": "status", "displayName": "Vulnerable", "canonical": "#8a6d00", "tonalRamp": ["#2e2400", "#574500", "#8a6d00", "#b08d0f", "#cdb046", "#e2cf86", "#f1e6c0", "#f9f4e2"] },
+      "iucn-nt": { "role": "status", "displayName": "Near Threatened", "canonical": "#5c7d4a", "tonalRamp": ["#1d2817", "#364a2b", "#5c7d4a", "#7a9a67", "#9db68e", "#c0d1b5", "#dfe8d9", "#f0f5ed"] },
+      "iucn-lc": { "role": "status", "displayName": "Least Concern", "canonical": "#1d6b3f", "tonalRamp": ["#0a2716", "#134828", "#1d6b3f", "#36895a", "#66a983", "#9ac8ad", "#cbe4d5", "#e8f3ec"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "KPI numerals only (54px at the 18px root)." },
+      "headline": { "displayName": "Headline", "purpose": "Product name in the letterhead band." },
+      "title": { "displayName": "Title", "purpose": "Annex section captions; the ask field text." },
+      "body": { "displayName": "Body", "purpose": "Answers (max 72ch), table cells, form text; tabular numerals." },
+      "label": { "displayName": "Label", "purpose": "Tabs, chips, captions, legends, toolbar labels." },
+      "mono": { "displayName": "Mono", "purpose": "Rule codes, IUCN codes, triple counts, entity codes, SPARQL. Never status prose." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "stamp-press", "value": "200ms cubic-bezier(.2, .8, .2, 1); scale 1.14 to 1, opacity .55 to 1", "purpose": "Stamps press on when Reasoning is on. Disabled under prefers-reduced-motion." },
+      { "name": "switch-thumb", "value": "translate 180ms cubic-bezier(.2, .8, .2, 1)", "purpose": "Reasoning switch thumb travel." },
+      { "name": "state-fade", "value": "150ms ease", "purpose": "Hover colour, border and background changes on buttons, chips, tabs and the switch slip." },
+      { "name": "press-nudge", "value": "translate 0 1px, 80ms", "purpose": "Active state on buttons and chips." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "600px", "purpose": "Ask button and field drop to body size." },
+      { "name": "kpi-two-up", "value": "720px", "purpose": "KPI register goes to two columns." },
+      { "name": "single-column", "value": "960px", "purpose": "Ask and Graph grids stack; page inline padding 1rem." },
+      { "name": "charts-stack", "value": "1080px", "purpose": "Chart grid goes to one column." },
+      { "name": "max-content", "value": "1560px", "purpose": "Main column cap." }
+    ],
+    "knownGaps": [
+      "Atkinson Hyperlegible Next/Mono (Google Fonts), Vis.js 9.1.9 (unpkg) and Chart.js 4.4.1 (jsDelivr) load from CDNs; offline the UI falls back to Segoe UI / Consolas and graph/charts do not render. Self-hosting awaits user permission to download."
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled square button for the one main action in a group.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Tanya</button>",
+      "css": ".ds-btn { font: 700 18px/1.2 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; padding: .7rem 1.2rem; border: 2px solid #16181c; border-radius: 0; cursor: pointer; transition: background .15s, color .15s, translate .08s; } .ds-btn-primary { background: #16181c; color: #ffffff; } .ds-btn-primary:hover { background: #2d3239; } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 3px solid #2346b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary and Ghost Buttons",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Sheet-white square buttons; ghost uses a grey rule stroke for alternate actions.",
+      "html": "<button class=\"ds-btn2\">Tampilkan</button> <button class=\"ds-btn2 ds-ghost\">Overview 14 satwa</button>",
+      "css": ".ds-btn2 { font: 700 18px/1.2 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; padding: .7rem 1.2rem; border: 2px solid #16181c; border-radius: 0; background: #ffffff; color: #16181c; cursor: pointer; transition: background .15s, translate .08s; } .ds-btn2:hover { background: #f1f2ee; } .ds-btn2:active { translate: 0 1px; } .ds-ghost { border-color: #c9ccd1; } .ds-btn2:focus-visible { outline: 3px solid #2346b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ask Field",
+      "kind": "input",
+      "refersTo": "input-ask",
+      "description": "Title-size question field in a 2px ink frame with the submit button flush right.",
+      "html": "<form class=\"ds-ask\"><input placeholder=\"Mis. Apa ancaman badak bercula satu?\"><button type=\"button\">Tanya</button></form>",
+      "css": ".ds-ask { display: flex; border: 2px solid #16181c; background: #ffffff; } .ds-ask input { flex: 1; border: 0; font: 22.5px/1.3 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; padding: .85rem 1rem; background: transparent; color: #16181c; min-width: 0; } .ds-ask input::placeholder { color: #41474f; } .ds-ask input:focus-visible { outline: 3px solid #2346b8; outline-offset: -3px; } .ds-ask button { border: 0; background: #16181c; color: #ffffff; font: 700 22.5px/1.2 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; padding: .7rem 1.8rem; cursor: pointer; } .ds-ask button:hover { background: #2d3239; }"
+    },
+    {
+      "name": "Example Chip",
+      "kind": "chip",
+      "refersTo": "chip-example",
+      "description": "Plain ruled chip for example questions.",
+      "html": "<button class=\"ds-chip\">Satwa apa saja di TN Ujung Kulon?</button>",
+      "css": ".ds-chip { font: 15.75px/1.3 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; border: 1px solid #c9ccd1; background: #ffffff; color: #16181c; padding: .45rem .7rem; border-radius: 0; cursor: pointer; transition: border-color .15s, background .15s, translate .08s; } .ds-chip:hover { border-color: #16181c; background: #f1f2ee; } .ds-chip:active { translate: 0 1px; } .ds-chip:focus-visible { outline: 3px solid #2346b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Document Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Tab strip under the letterhead's closing rule; selected tab carries a 4px ink underline.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Tanya</button><button class=\"ds-tab\">Graph Explorer</button><button class=\"ds-tab\">Dashboard</button></div>",
+      "css": ".ds-tabs { display: flex; border-top: 2px solid #16181c; border-bottom: 1px solid #c9ccd1; background: #fbfbf8; } .ds-tab { position: relative; background: none; border: 0; padding: .95rem 1.2rem .8rem; color: #41474f; font: 600 18px/1.2 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: color .15s; } .ds-tab:hover, .ds-tab[aria-selected=true] { color: #16181c; } .ds-tab[aria-selected=true]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 4px solid #16181c; } .ds-tab:focus-visible { outline: 3px solid #2346b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Rule Stamp",
+      "kind": "custom",
+      "refersTo": "rule-stamp",
+      "description": "Signature: cobalt 4px double-ring stamp with the rule code; dashed void variant reads 'butuh R#' when Reasoning is off.",
+      "html": "<span class=\"ds-stamp\">R7</span> <span class=\"ds-stamp ds-sm\">R3</span> <span class=\"ds-stamp ds-sm ds-void\">butuh R7</span>",
+      "css": ".ds-stamp { display: inline-grid; place-items: center; min-width: 2.6rem; height: 2.6rem; padding: 0 .3rem; border: 4px double #2346b8; border-radius: 999px; color: #2346b8; font: 700 16.2px/1 'Atkinson Hyperlegible Mono', ui-monospace, Consolas, monospace; white-space: nowrap; animation: ds-press .2s cubic-bezier(.2,.8,.2,1) both; } .ds-sm { min-width: 2.3rem; height: 2.3rem; font-size: 15.3px; } .ds-void { border: 2px dashed #6a7078; color: #6a7078; font-weight: 600; padding: 0 .7rem; animation: none; } @keyframes ds-press { from { scale: 1.14; opacity: .55; } to { scale: 1; opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-stamp { animation: none; } }"
+    },
+    {
+      "name": "Annex Section with Fact Table",
+      "kind": "card",
+      "refersTo": "rule-stamp",
+      "description": "Section opened by a 2px ink rule and caption (no box); ruled fact table with mono entity codes and a stamped inferred row.",
+      "html": "<section class=\"ds-annex\"><header><h2>Dasar fakta</h2><span>2 triple · 1 hasil inferensi</span></header><table><thead><tr><th>Subjek</th><th>Predikat</th><th>Objek</th><th>Asal</th></tr></thead><tbody><tr><td>Badak Jawa<i>ex:BadakJawa</i></td><td>hasStatus</td><td><b class=\"ds-iucn\">CR</b></td><td><span class=\"ds-m\">eksplisit</span></td></tr><tr class=\"inf\"><td>Badak Jawa<i>ex:BadakJawa</i></td><td>type</td><td>UrgentPriority<i>ex:UrgentPriority</i></td><td><span class=\"ds-st\">R7</span></td></tr></tbody></table></section>",
+      "css": ".ds-annex { border-top: 2px solid #16181c; font-family: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; color: #16181c; } .ds-annex header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0 .8rem; } .ds-annex h2 { margin: 0; font-size: 22.5px; font-weight: 800; line-height: 1.2; } .ds-annex header span, .ds-m { color: #41474f; font-size: 15.75px; } .ds-annex table { border-collapse: collapse; width: 100%; font-size: 15.75px; font-variant-numeric: tabular-nums; } .ds-annex th, .ds-annex td { text-align: start; padding: .55rem .7rem; border-bottom: 1px solid #e3e5e8; vertical-align: middle; } .ds-annex th { background: #ffffff; font-weight: 700; border-bottom: 2px solid #16181c; } .ds-annex tbody tr:hover td { background: #f1f2ee; } .ds-annex tr.inf td { background: #e9edf9; } .ds-annex td i { display: block; font: normal 14.4px 'Atkinson Hyperlegible Mono', ui-monospace, Consolas, monospace; color: #41474f; } .ds-iucn { font: 700 14.4px/1 'Atkinson Hyperlegible Mono', ui-monospace, Consolas, monospace; padding: .25rem .4rem; color: #ffffff; background: #b3261e; display: inline-block; } .ds-st { display: inline-grid; place-items: center; min-width: 2.3rem; height: 2.3rem; border: 4px double #2346b8; border-radius: 999px; color: #2346b8; font: 700 15.3px/1 'Atkinson Hyperlegible Mono', ui-monospace, Consolas, monospace; }"
+    },
+    {
+      "name": "KPI Register",
+      "kind": "custom",
+      "refersTo": "rule-stamp",
+      "description": "Display-size numerals under a 2px ink rule; inferred KPIs go cobalt with Reasoning on, void grey with it off.",
+      "html": "<div class=\"ds-kpis\"><div class=\"ds-kpi\"><div class=\"v\">5.864</div><div class=\"l\">Total triple</div></div><div class=\"ds-kpi gained\"><div class=\"v\">9</div><div class=\"l\">Prioritas mendesak <span class=\"s\">R7</span></div><div class=\"d\">tanpa Reasoning: 0</div></div></div>",
+      "css": ".ds-kpis { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 1.5rem; border-top: 2px solid #16181c; font-family: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-kpi { padding: 1rem 1.2rem 1.1rem 0; border-bottom: 1px solid #c9ccd1; display: grid; gap: .35rem; } .ds-kpi .v { font: 800 54px/1 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif; letter-spacing: -.02em; color: #16181c; } .ds-kpi.gained .v { color: #2346b8; } .ds-kpi .l { color: #41474f; font-size: 15.75px; display: flex; align-items: center; gap: .5rem; } .ds-kpi .d { font: 15.75px/1.3 'Atkinson Hyperlegible Mono', ui-monospace, Consolas, monospace; color: #41474f; } .ds-kpi .s { display: inline-grid; place-items: center; min-width: 2.3rem; height: 2.3rem; border: 4px double #2346b8; border-radius: 999px; color: #2346b8; font: 700 15.3px/1 'Atkinson Hyperlegible Mono', ui-monospace, Consolas, monospace; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Lampiran Keputusan (the decree annex)",
+    "overview": "The interface is an official document, not a dashboard. White document stock, black ink, hairline grey rulings and a black letterhead band: every answer reads like an annex attached to a decree, with numbered findings, a ruled table of grounds, and each conclusion that a rule (R1 to R9) derived pressed with a cobalt double-ring stamp carrying the rule number. The one thing the product must show at a glance, explicit versus inferred knowledge, is carried by that stamp layer and nothing else.\n\nDensity is that of a working register: ruled tables, tabular numerals, sections divided by a 2px ink rule and a bold caption rather than by boxes. Size and contrast are tuned for a classroom projector first (18px root, ink at roughly 17:1, secondary ink at 9.5:1). Layout is identical with Reasoning on and off; only the stamp layer changes, and when Reasoning is off a rule-dependent conclusion becomes a voided dashed \"butuh R#\" stamp instead of a silent zero. The world refuses the dark SaaS dashboard with teal accent and glowing cards.",
+    "keyCharacteristics": [
+      "Paper ground, ink type, grey hairline rulings; square corners everywhere except the round stamp.",
+      "Cobalt means \"inferred by a rule\" and is used for nothing else.",
+      "IUCN status colours appear only on IUCN status marks.",
+      "Sections are annex sections: a 2px ink top rule and a caption, never a floating card.",
+      "Mono face only for codes, counts, URIs and entity identifiers."
+    ],
+    "rules": [
+      { "name": "The One Meaning Rule", "body": "Cobalt marks rule-inferred knowledge and nothing else. Category, emphasis, links and decoration never use it; the focus ring and the on-state of the Reasoning switch are the only interface uses, and both belong to the reasoning story.", "section": "colors" },
+      { "name": "The Reserved Status Rule", "body": "IUCN colours appear only where an IUCN status is the thing shown. Graph categories are ink and greys told apart by shape; the Ekosistem doughnut is ink plus grey.", "section": "colors" },
+      { "name": "The Not-Colour-Alone Rule", "body": "Every inferred mark also differs in form: dashed and thicker edges, a stamp with the rule number, a labelled row tag. Every voided mark is dashed and labelled \"butuh R#\".", "section": "colors" },
+      { "name": "The Typewriter Rule", "body": "Mono is for codes, identifiers and counts (R#, CR/EN, triple totals, local names, SPARQL). Status prose and labels stay in the UI face.", "section": "typography" },
+      { "name": "The Stable Code Rule", "body": "Every subject/object label in a fact table carries its mono entity code beneath it (0.8rem, secondary ink), so the same entity reads the same in both modes.", "section": "typography" },
+      { "name": "The Ruled Not Raised Rule", "body": "Separate with a rule, never with a shadow or a floating card.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use stamp cobalt only for rule-inferred facts, edges, classes, KPIs and series, and pair it with a non-colour cue (stamp, dash, label).",
+      "Do open every section with a 2px ink rule and a title-size caption; separate rows with 1px hairlines.",
+      "Do keep the layout identical in both Reasoning modes and show \"butuh R#\" void stamps rather than silent zeros when Reasoning is off.",
+      "Do set codes, counts and entity identifiers in Atkinson Hyperlegible Mono and everything else in Atkinson Hyperlegible Next, at an 18px root.",
+      "Do keep every corner square except the stamp ring."
+    ],
+    "donts": [
+      "Don't use cobalt for categories, links, emphasis or decoration.",
+      "Don't colour graph categories or non-IUCN charts with IUCN status colours.",
+      "Don't add shadows, floating cards, rounded containers or glows; this world refuses the dark SaaS dashboard with teal accent and glowing cards.",
+      "Don't put glyph icons or emoji in text to carry meaning; use the stamp or a bracketed rule code such as \"[R6]\". (Vis.js node shapes, including the cobalt star for inferred classes, are graph geometry, not glyphs.)",
+      "Don't set status prose in mono."
+    ]
+  }
+}

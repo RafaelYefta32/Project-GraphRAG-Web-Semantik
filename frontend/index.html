@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#16181c">
+  <meta name="description" content="GraphRAG atas knowledge graph konservasi satwa terancam punah Indonesia: jawaban dari SPARQL dengan sitasi triple dan Reasoning R1–R9.">
+  <title>GraphRAG Konservasi Satwa Terancam Punah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/static/style.css?v=19">
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/static/ui.js?v=15" defer></script>
+  <script src="/static/app.js?v=18" defer></script>
+</head>
+<body class="is-reasoning">
+<header class="kop">
+  <div>
+    <h1>GraphRAG Konservasi Satwa Terancam Punah</h1>
+    <p class="sub"><span id="backend"><span class="status-dot"></span>memuat…</span> · <code id="triples">…</code> triple · SBERT + SPARQL + Reasoning R1–R9</p>
+  </div>
+  <div class="controls">
+    <label class="reason-switch">
+      <input id="reasoning" type="checkbox" switch role="switch" checked>
+      <span class="rs-text">Reasoning R1–R9 <small>GenericRuleReasoner</small></span>
+      <b id="reasoning-state">ON</b>
+    </label>
+  </div>
+</header>
+
+<nav class="tabs-wrap" aria-label="Bagian aplikasi">
+  <div class="tablist" role="tablist" aria-label="Modul aplikasi">
+    <button type="button" role="tab" id="tab-ask" aria-selected="true">Tanya</button>
+    <button type="button" role="tab" id="tab-graph" aria-selected="false" tabindex="-1">Graph Explorer</button>
+    <button type="button" role="tab" id="tab-dash" aria-selected="false" tabindex="-1">Dashboard</button>
+    <button type="button" role="tab" id="tab-sparql" aria-selected="false" tabindex="-1">SPARQL Console</button>
+  </div>
+  <p id="mode-banner" class="mode-banner" aria-live="polite"></p>
+</nav>
+
+<main>
+  <!-- ======================================================== TANYA -->
+  <section role="tabpanel" aria-labelledby="tab-ask" id="panel-ask">
+    <div class="panel-body grid-ask">
+      <div class="col">
+        <div>
+          <form id="ask-form" class="ask-form" novalidate>
+            <label for="question" class="visually-hidden">Pertanyaan</label>
+            <input id="question" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"
+                   aria-describedby="question-error"
+                   placeholder="Mis. “Apa ancaman badak bercula satu?”">
+            <button type="submit" class="btn primary">Tanya</button>
+          </form>
+          <p id="question-error" class="field-error" aria-live="polite" hidden></p>
+        </div>
+
+        <article id="answer-card" class="sheet answer" hidden>
+          <div class="answer-meta" id="answer-meta"></div>
+          <div id="answer" class="md"></div>
+          <div id="recs" hidden>
+            <h2>Dasar rekomendasi</h2>
+            <ul id="rec-list" class="rec-list"></ul>
+          </div>
+          <details id="pipeline-details">
+            <summary>Jejak pipeline: entity linking, intent, endpoint</summary>
+            <div id="pipeline"></div>
+          </details>
+        </article>
+        <div class="examples">
+          <h2 id="examples-h">Contoh pertanyaan</h2>
+          <div id="examples" class="chips" aria-labelledby="examples-h"></div>
+          <details class="more"><summary>Contoh lain</summary><div id="examples-more" class="chips"></div></details>
+        </div>
+      </div>
+      <div class="col">
+        <article id="evidence" class="sheet" hidden>
+          <header>
+            <h2>Bukti</h2>
+            <div class="seg" role="group" aria-label="Tampilan bukti">
+              <button type="button" data-view="facts" aria-pressed="true">Fakta <span id="facts-n"></span></button>
+              <button type="button" data-view="graph" aria-pressed="false">Subgraf</button>
+              <button type="button" data-view="lod" aria-pressed="false" id="seg-lod">Linked Open Data</button>
+            </div>
+          </header>
+          <div data-pane="facts">
+            <p id="facts-count" class="muted pane-note"></p>
+            <div class="table-wrap"><table class="facts">
+              <thead><tr><th>Subjek</th><th>Predikat</th><th>Objek</th><th>Asal</th></tr></thead>
+              <tbody id="facts-body"></tbody>
+            </table></div>
+            <button type="button" class="btn ghost" id="facts-all" hidden></button>
+          </div>
+          <div data-pane="graph" hidden>
+            <p id="ask-graph-stats" class="muted pane-note"></p>
+            <div id="ask-graph" class="network small" aria-label="Visualisasi subgraf bukti"></div>
+            <div class="legend" id="ask-legend"></div>
+          </div>
+          <div data-pane="lod" hidden>
+            <p class="muted pane-note">Wikidata · DBpedia, diambil langsung</p>
+            <div id="enrich"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== GRAF -->
+  <section role="tabpanel" aria-labelledby="tab-graph" id="panel-graph" hidden>
+    <div class="panel-body">
+      <div class="toolbar">
+        <label for="entity-input">Entitas</label>
+        <input id="entity-input" list="entity-list" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-describedby="graph-stats" placeholder="Badak Jawa, TN Ujung Kulon, Perburuan…">
+        <label for="hops">Kedalaman</label>
+        <select id="hops"><option value="1">1 lompatan</option><option value="2">2 lompatan</option></select>
+        <button type="button" class="btn primary" id="graph-go">Tampilkan</button>
+        <button type="button" class="btn ghost" id="graph-overview">Overview 14 satwa</button>
+        <span id="graph-stats" class="muted"></span>
+      </div>
+      <div class="grid-graph">
+        <div class="sheet">
+          <div id="explorer" class="network big" aria-label="Visualisasi interaktif knowledge graph"></div>
+          <div class="legend" id="explorer-legend"></div>
+        </div>
+        <aside class="sheet" id="node-info">
+          <header><h2>Detail node</h2></header>
+          <div class="body"><p class="muted">Klik node pada graf. Garis <b>putus-putus biru</b> adalah relasi hasil reasoning; nomor aturannya tertulis pada label.</p></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== DASHBOARD -->
+  <section role="tabpanel" aria-labelledby="tab-dash" id="panel-dash" hidden>
+    <div class="panel-body">
+      <div id="kpis" class="kpis"></div>
+      <div class="charts">
+        <div class="sheet"><header><h2>Kategori IUCN</h2></header><div class="body"><canvas id="c-iucn"></canvas></div></div>
+        <div class="sheet"><header><h2>Satwa per kelas taksonomi</h2></header><div class="body"><canvas id="c-groups"></canvas></div></div>
+        <div class="sheet"><header><h2>Ekosistem</h2><span class="muted">SDG 14 laut · SDG 15 darat</span></header><div class="body"><canvas id="c-realm"></canvas></div></div>
+        <div class="sheet wide"><header><h2>Ancaman: satwa terdampak dan pada takson CR</h2><span class="muted">criticallyThreatenedBy dari R5</span></header><div class="body"><canvas id="c-threats"></canvas></div></div>
+        <div class="sheet wide"><header><h2>Kawasan konservasi: satwa yang dihuni dan takson CR</h2><span class="muted">hostsTaxon dari R3 · [R6] kawasan prioritas</span></header><div class="body"><canvas id="c-areas"></canvas></div></div>
+        <div class="sheet wide"><header><h2>Komparasi kueri Q1–Q9: tanpa dan dengan Reasoning</h2></header><div class="body"><canvas id="c-rules"></canvas></div>
+          <details class="more"><summary>Tabel rinci per kueri</summary><div class="table-wrap"><table class="facts" id="rules-table"></table></div></details></div>
+        <div class="sheet wide"><header><h2>Watchlist satwa</h2></header><div class="table-wrap"><table class="facts" id="watch-table"></table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== SPARQL -->
+  <section role="tabpanel" aria-labelledby="tab-sparql" id="panel-sparql" hidden>
+    <div class="panel-body">
+      <div class="toolbar">
+        <label for="preset">Preset</label>
+        <select id="preset"></select>
+        <button type="button" class="btn primary" id="sparql-run">Jalankan kueri</button>
+        <button type="button" class="btn ghost" id="sparql-both">Bandingkan tanpa dan dengan Reasoning</button>
+        <span id="sparql-info" class="muted" aria-live="polite"></span>
+      </div>
+      <label for="sparql" class="visually-hidden">Kueri SPARQL</label>
+      <textarea id="sparql" spellcheck="false" rows="10"></textarea>
+      <div class="sheet"><div class="table-wrap"><table class="facts" id="sparql-result"></table></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">FastAPI + SPARQLWrapper + Apache Jena Fuseki · <a href="/docs" target="_blank" rel="noopener">Dokumentasi API</a></footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+fuseki/databases/
+fuseki/run/
+eval/results/
+.cache/
+.env
+.env.*

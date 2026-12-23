@@ -1,0 +1,65 @@
+# =============================================================================
+# Apache Jena Fuseki 2.4.1 (Jena 3.1.x) - Dual Endpoint (Tahap 4 & 5)
+#
+#   /konservasi           -> TDB1 langsung (Mode Tanpa Reasoning, fakta eksplisit)
+#   /konservasi_reasoned  -> ja:InfModel + GenericRuleReasoner (konservasi.rules)
+#
+# Kedua layanan memakai basis data TDB1 yang sama (fuseki/databases/konservasi_tdb1).
+# arq:serviceAllowed aktif untuk Federated Query (SERVICE) ke Wikidata/DBpedia.
+# Jalankan dari root proyek (fuseki/start_fuseki.ps1) agar path relatif terbaca.
+# =============================================================================
+
+@prefix :       <#> .
+@prefix fuseki: <http://jena.apache.org/fuseki#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tdb:    <http://jena.hpl.hp.com/2008/tdb#> .
+@prefix ja:     <http://jena.hpl.hp.com/2005/11/Assembler#> .
+
+[] rdf:type fuseki:Server ;
+   ja:context [ ja:cxtName "arq:serviceAllowed" ; ja:cxtValue "true" ] ;
+   ja:context [ ja:cxtName "arq:queryTimeout"   ; ja:cxtValue "60000,120000" ] ;
+   fuseki:services (
+       <#service_konservasi_raw>
+       <#service_konservasi_reasoned>
+   ) .
+
+[] ja:loadClass "org.apache.jena.tdb.TDB" .
+tdb:DatasetTDB rdfs:subClassOf ja:RDFDataset .
+tdb:GraphTDB   rdfs:subClassOf ja:Model .
+
+# ---------------------------------------------------------------- Mode Tanpa Reasoning
+<#service_konservasi_raw> rdf:type fuseki:Service ;
+   rdfs:label "Konservasi - fakta eksplisit (TDB1)" ;
+   fuseki:name "konservasi" ;
+   fuseki:serviceQuery               "sparql", "query" ;
+   fuseki:serviceUpdate              "update" ;
+   fuseki:serviceUpload              "upload" ;
+   fuseki:serviceReadWriteGraphStore "data" ;
+   fuseki:serviceReadGraphStore      "get" ;
+   fuseki:dataset <#dataset_tdb1> .
+
+<#dataset_tdb1> rdf:type tdb:DatasetTDB ;
+   tdb:location "fuseki/databases/konservasi_tdb1" ;
+   ja:context [ ja:cxtName "arq:serviceAllowed" ; ja:cxtValue "true" ] .
+
+# ---------------------------------------------------------------- Mode Dengan Reasoning
+<#service_konservasi_reasoned> rdf:type fuseki:Service ;
+   rdfs:label "Konservasi - eksplisit + implisit (GenericRuleReasoner R1-R9)" ;
+   fuseki:name "konservasi_reasoned" ;
+   fuseki:serviceQuery          "sparql", "query" ;
+   fuseki:serviceReadGraphStore "get" ;
+   fuseki:dataset <#dataset_reasoned> .
+
+<#dataset_reasoned> rdf:type ja:RDFDataset ;
+   ja:defaultGraph <#model_reasoned> .
+
+<#model_reasoned> rdf:type ja:InfModel ;
+   ja:baseModel <#tdb1_graph> ;
+   ja:reasoner [
+       ja:reasonerURL <http://jena.hpl.hp.com/2003/GenericRuleReasoner> ;
+       ja:rulesFrom   <file:fuseki/konservasi.rules>
+   ] .
+
+<#tdb1_graph> rdf:type tdb:GraphTDB ;
+   tdb:dataset <#dataset_tdb1> .

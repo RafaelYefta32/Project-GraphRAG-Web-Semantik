@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.claude/
+.impeccable/
+.cache/
+fuseki/databases/
+fuseki/run/
+eval/results/
+*.log
+.env
+.env.*
